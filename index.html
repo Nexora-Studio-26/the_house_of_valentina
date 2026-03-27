@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The House of Valentina – Institut de Beauté Premium à Tanger</title>
+<meta name="description" content="Institut de beauté haut de gamme à Tanger. Soins visage, onglerie, épilation, maquillage. Prenez rendez-vous au 06 97 49 95 10.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F1;
+    --nude: #E8D5C4;
+    --rose: #C9A99A;
+    --dusty: #B08A7E;
+    --moka: #5C3D35;
+    --noir: #1A1410;
+    --gold: #C9A96E;
+    --white: #FFFFFF;
+    --text: #3D2B24;
+    --light-text: #8A6E66;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,169,110,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(0.25,0.1,0.25,1), width 0.3s, height 0.3s, opacity 0.3s;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(250,246,241,0.95);
+    backdrop-filter: blur(12px);
+    padding: 14px 5%;
+    box-shadow: 0 1px 0 rgba(92,61,53,0.08);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--moka); }
+  .nav-logo span { font-style: italic; font-weight: 400; }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  nav.scrolled .nav-links a { color: var(--light-text); }
+  nav.scrolled .nav-links a:hover { color: var(--moka); }
+
+  .nav-cta {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.6);
+    color: var(--white);
+    text-decoration: none;
+    transition: all 0.35s;
+    font-weight: 300;
+  }
+  .nav-cta:hover {
+    background: var(--white);
+    color: var(--moka);
+    border-color: var(--white);
+  }
+  nav.scrolled .nav-cta {
+    border-color: var(--gold);
+    color: var(--moka);
+  }
+  nav.scrolled .nav-cta:hover {
+    background: var(--gold);
+    color: var(--white);
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh; min-height: 700px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(160deg, rgba(92,61,53,0.72) 0%, rgba(26,20,16,0.55) 40%, rgba(176,138,126,0.3) 100%);
+    z-index: 1;
+  }
+
+  /* Animated gradient overlay */
+  .hero-gradient {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,169,110,0.15) 0%, transparent 70%);
+    z-index: 2;
+    animation: gradientPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes gradientPulse {
+    from { opacity: 0.6; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.08); }
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+    opacity: 0.25;
+  }
+  .hero-grid-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%) sepia(20%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center;
+    padding: 0 20px;
+    max-width: 900px;
+  }
+  .hero-pretitle {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--nude);
+  }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    font-weight: 200;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 1s forwards;
+  }
+  .btn-primary {
+    padding: 16px 44px;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.35s;
+    border: 1px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--moka);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    z-index: -1;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { border-color: var(--moka); }
+
+  .btn-secondary {
+    padding: 16px 44px;
+    background: transparent;
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: all 0.35s;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--white);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--noir);
+    padding: 28px 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 0 48px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  section { position: relative; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+  .section-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--moka);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--dusty);
+  }
+  .section-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    margin: 20px auto 0;
+  }
+
+  /* SERVICES */
+  #services {
+    padding: 120px 5%;
+    background: var(--cream);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25,0.1,0.25,1), box-shadow 0.4s;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.5s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.04) 0%, rgba(201,169,110,0.08) 100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover::after { opacity: 1; }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 64px rgba(92,61,53,0.12);
+  }
+  .service-icon {
+    width: 52px; height: 52px;
+    margin-bottom: 28px;
+    opacity: 0.85;
+    transition: transform 0.4s, opacity 0.4s;
+  }
+  .service-card:hover .service-icon {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--moka);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: var(--light-text);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .service-link {
+    font-size: 0.64rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 400;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .service-link:hover { gap: 14px; }
+  .service-link::after { content: '→'; }
+  .service-num {
+    position: absolute; top: 24px; right: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.08);
+    line-height: 1;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(201,169,110,0.15); }
+
+  /* GALLERY */
+  #gallery {
+    padding: 120px 5%;
+    background: linear-gradient(180deg, var(--cream) 0%, #F2EBE4 100%);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .gallery-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: 1;
+  }
+  .gallery-item:nth-child(2),
+  .gallery-item:nth-child(3),
+  .gallery-item:nth-child(4),
+  .gallery-item:nth-child(5) {
+    aspect-ratio: 1;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25,0.1,0.25,1), filter 0.5s;
+    filter: brightness(0.95) saturate(0.95);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1.05);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(92,61,53,0.5) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex; align-items: flex-end;
+    padding: 24px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 300;
+  }
+
+  /* BEFORE/AFTER SHOWCASE */
+  #results {
+    padding: 120px 5%;
+    background: var(--noir);
+  }
+  #results .section-title { color: var(--white); }
+  #results .section-tag { color: var(--gold); }
+  #results .section-title em { color: var(--nude); }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .ba-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.4s, transform 0.4s;
+  }
+  .ba-card:hover {
+    border-color: rgba(201,169,110,0.3);
+    transform: translateY(-4px);
+  }
+  .ba-card img {
+    width: 100%; height: 340px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+  .ba-card:hover img { transform: scale(1.03); }
+  .ba-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(26,20,16,0.92) 0%, transparent 100%);
+  }
+  .ba-treatment {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    font-style: italic;
+  }
+
+  /* REVIEWS */
+  #reviews {
+    padding: 120px 5%;
+    background: var(--cream);
+  }
+  .reviews-rating {
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px; margin-bottom: 72px;
+  }
+  .rating-stars {
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+  }
+  .rating-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--moka);
+    line-height: 1;
+  }
+  .rating-info { text-align: left; }
+  .rating-info p:first-child {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light-text);
+    font-weight: 300;
+  }
+  .rating-info p:last-child {
+    font-size: 0.68rem;
+    color: var(--light-text);
+    font-weight: 200;
+    margin-top: 4px;
+  }
+
+  .reviews-track-wrapper {
+    overflow: hidden;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .reviews-track-wrapper::before,
+  .reviews-track-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+  .reviews-track-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--cream), transparent);
+  }
+  .reviews-track-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--cream), transparent);
+  }
+
+  .reviews-track {
+    display: flex; gap: 24px;
+    animation: scrollReviews 30s linear infinite;
+    width: max-content;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+
+  @keyframes scrollReviews {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .review-card {
+    width: 320px;
+    background: var(--white);
+    padding: 36px 32px;
+    flex-shrink: 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .review-card:hover {
+    border-bottom-color: var(--gold);
+    box-shadow: 0 16px 48px rgba(92,61,53,0.08);
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 16px; }
+  .review-text {
+    font-size: 0.83rem;
+    line-height: 1.75;
+    color: var(--text);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .review-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--nude), var(--rose));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--moka);
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--moka);
+    letter-spacing: 0.05em;
+  }
+  .review-date {
+    font-size: 0.65rem;
+    color: var(--light-text);
+    font-weight: 200;
+    margin-top: 2px;
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 120px 5%;
+    background: #F2EBE4;
+    display: flex; align-items: stretch;
+  }
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    width: 100%;
+  }
+  .about-images {
+    position: relative;
+    height: 580px;
+  }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 80%; height: 85%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%; height: 55%;
+    object-fit: cover;
+    z-index: 2;
+    border: 6px solid #F2EBE4;
+  }
+  .about-badge {
+    position: absolute;
+    top: 30px; right: 30px;
+    z-index: 3;
+    width: 100px; height: 100px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+  }
+  .about-content {}
+  .about-content .section-header {
+    text-align: left;
+    margin-bottom: 36px;
+  }
+  .about-content .section-line { margin: 20px 0 0; }
+  .about-text {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--light-text);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-text strong {
+    color: var(--moka);
+    font-weight: 400;
+  }
+  .about-features {
+    margin-top: 40px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .about-feature-icon {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+  .about-feature-text {
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .about-feature-text strong {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--moka);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  /* BOOKING */
+  #booking {
+    padding: 140px 5%;
+    background: linear-gradient(135deg, var(--moka) 0%, var(--noir) 60%, #2D1C16 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #booking::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,169,110,0.12) 0%, transparent 70%);
+  }
+  #booking::after {
+    content: '"';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30rem;
+    color: rgba(255,255,255,0.02);
+    top: -80px; right: 5%;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .booking-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .booking-pretitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .booking-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .booking-title em {
+    font-style: italic;
+    color: var(--nude);
+  }
+  .booking-subtitle {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 200;
+    line-height: 1.75;
+    margin-bottom: 56px;
+  }
+  .booking-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn-whatsapp {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 40px;
+    background: #25D366;
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.35s;
+    border: 1px solid #25D366;
+  }
+  .btn-whatsapp:hover {
+    background: transparent;
+    color: #25D366;
+  }
+  .btn-call {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 40px;
+    background: transparent;
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.35s;
+  }
+  .btn-call:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .booking-hours {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.35);
+    font-weight: 200;
+    letter-spacing: 0.1em;
+  }
+  .booking-hours strong {
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 120px 5%;
+    background: var(--cream);
+  }
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info {}
+  .contact-info .section-header { text-align: left; margin-bottom: 48px; }
+  .contact-info .section-line { margin: 20px 0 0; }
+  .contact-items { display: flex; flex-direction: column; gap: 28px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--nude);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .contact-item:hover .contact-icon {
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+  }
+  .contact-item-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-text);
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .contact-item-value {
+    font-size: 0.88rem;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .contact-item-value a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item-value a:hover { color: var(--gold); }
+  .contact-social {
+    display: flex; gap: 14px;
+    margin-top: 40px;
+  }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid var(--nude);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--light-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.35s;
+  }
+  .social-link:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  .map-container {
+    position: relative;
+    overflow: hidden;
+    height: 420px;
+    border: 1px solid rgba(92,61,53,0.08);
+  }
+  .map-container iframe {
+    width: 100%; height: 100%;
+    border: none;
+    filter: sepia(15%) saturate(90%) hue-rotate(340deg);
+    transition: filter 0.4s;
+  }
+  .map-container:hover iframe {
+    filter: sepia(0%) saturate(100%);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--noir);
+    padding: 64px 5% 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 64px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 32px;
+  }
+  .footer-brand .nav-logo {
+    color: var(--white);
+    font-size: 1.8rem;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .footer-tagline {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 200;
+    line-height: 1.75;
+    max-width: 260px;
+  }
+  .footer-heading {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .footer-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .footer-list li {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 200;
+    line-height: 1.6;
+  }
+  .footer-list a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-list a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.25);
+    font-weight: 200;
+  }
+  .footer-social {
+    display: flex; gap: 12px;
+  }
+  .footer-social a {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .footer-social a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* WhatsApp Float */
+  .wa-float {
+    position: fixed;
+    bottom: 36px; right: 36px;
+    z-index: 200;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+    text-decoration: none;
+    color: white;
+    font-size: 1.4rem;
+    transition: transform 0.35s cubic-bezier(0.25,0.1,0.25,1), box-shadow 0.35s;
+    animation: waPulse 3s ease-in-out infinite;
+  }
+  .wa-float:hover {
+    transform: scale(1.12);
+    box-shadow: 0 12px 48px rgba(37,211,102,0.5);
+    animation: none;
+  }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.6), 0 0 0 8px rgba(37,211,102,0.08); }
+  }
+  .wa-tooltip {
+    position: absolute;
+    right: 68px; top: 50%;
+    transform: translateY(-50%);
+    background: var(--noir);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    padding: 8px 14px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.25,0.1,0.25,1), transform 0.9s cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* Mobile nav toggle */
+  .nav-toggle {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: none;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+  nav.scrolled .nav-toggle span { background: var(--moka); }
+
+  /* Hamburger animation */
+  .nav-toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity: 0; }
+  .nav-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(250,246,241,0.98); backdrop-filter: blur(12px); flex-direction: column; padding: 24px 5%; gap: 20px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { color: var(--text) !important; }
+    .nav-toggle { display: flex; }
+    .nav-cta { display: none; }
+
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .ba-grid { grid-template-columns: 1fr 1fr; }
+    .ba-grid .ba-card:last-child { display: none; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-images { height: 380px; }
+    .about-badge { width: 80px; height: 80px; }
+    .about-badge-num { font-size: 1.4rem; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .stat-item { padding: 0 24px; }
+
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 1; }
+    .ba-grid { grid-template-columns: 1fr; }
+    .ba-grid .ba-card:last-child { display: block; }
+    .stats-bar { flex-direction: column; gap: 0; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 20px 0; width: 100%; }
+    .footer-top { grid-template-columns: 1fr; }
+    .reviews-track { animation-duration: 20s; }
+    .hero-title { font-size: 2.5rem; }
+    .about-images { height: 300px; }
+  }
+
+  /* HORAIRES */
+#horaires {
+  padding: 120px 5%;
+  background: linear-gradient(160deg, #1A1410 0%, #2D1C16 50%, #1A1410 100%);
+  position: relative;
+  overflow: hidden;
+}
+#horaires::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.horaires-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 96px;
+  align-items: center;
+}
+.horaires-desc {
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.45);
+  font-weight: 200;
+  margin-bottom: 28px;
+}
+.horaires-desc strong {
+  color: rgba(255,255,255,0.75);
+  font-weight: 300;
+}
+.horaires-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: rgba(201,169,110,0.06);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: 2px;
+}
+.notice-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.horaires-notice p {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 200;
+  line-height: 1.65;
+}
+
+/* Clock */
+.horaires-right {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 40px;
+}
+.clock-widget {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.clock-face {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  position: relative;
+  flex-shrink: 0;
+  background: rgba(201,169,110,0.04);
+}
+.clock-hand {
+  position: absolute;
+  bottom: 50%; left: 50%;
+  transform-origin: bottom center;
+  border-radius: 2px;
+}
+.hour-hand {
+  width: 2px; height: 18px;
+  background: var(--gold);
+  margin-left: -1px;
+}
+.min-hand {
+  width: 1.5px; height: 24px;
+  background: rgba(255,255,255,0.7);
+  margin-left: -0.75px;
+}
+.clock-center {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+}
+.clock-status {}
+.clock-open {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #4ADE80;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.clock-open.closed { color: #F87171; }
+.clock-closes {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 200;
+}
+
+/* Schedule */
+.schedule-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.schedule-row {
+  display: flex;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.3s;
+  border-radius: 2px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-row.today {
+  background: rgba(201,169,110,0.07);
+  border-radius: 4px;
+  padding-left: 12px; padding-right: 12px;
+}
+.schedule-row.today .day-name,
+.schedule-row.today .day-hours {
+  color: var(--gold) !important;
+}
+.day-name {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.04em;
+}
+.day-hours {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 200;
+  margin-right: 16px;
+}
+.day-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+.day-dot.open { background: #4ADE80; }
+.day-dot.closed { background: #F87171; }
+
+@media (max-width: 900px) {
+  .horaires-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 600px) {
+  .horaires-right { padding: 24px 20px; }
+}
+
+/*Cursor for service Cards*/
+.service-card {
+  cursor: pointer; /* ajoute à la règle existante */
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">The House of <span>Valentina</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#results">Résultats</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:0697499510" class="nav-cta">06 97 49 95 10</a>
+  <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <img src="/mnt/user-data/uploads/thehouse_of_valentina_1770927724_3831141101679937482_58508256529_1.jpg" class="hero-grid-img" alt="">
+    <img src="/mnt/user-data/uploads/thehouse_of_valentina_1759312201_3733703822909439806_58508256529_3.jpg" class="hero-grid-img" alt="">
+    <img src="/mnt/user-data/uploads/thehouse_of_valentina_1751398483_3667318742194438073_58508256529_1.jpg" class="hero-grid-img" alt="">
+  </div>
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <p class="hero-pretitle">Institut de Beauté Premium · Tanger</p>
+    <h1 class="hero-title">Révélez votre<br><em>beauté naturelle</em></h1>
+    <p class="hero-subtitle">Votre sanctuaire de beauté au cœur de Tanger</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/212697499510?text=Bonjour,%20je%20souhaite%20prendre%20rendez-vous." class="btn-primary" target="_blank">Prendre rendez-vous</a>
+      <a href="#services" class="btn-secondary">Voir nos services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">4.8</div>
+    <div class="stat-label">Note Google</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">95+</div>
+    <div class="stat-label">Avis clients</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">7j/7</div>
+    <div class="stat-label">11h – 20h</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Éclat garanti</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">Ce que nous offrons</span>
+      <h2 class="section-title">Nos <em>soins & services</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1" onclick="window.open('https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Soin%20du%20Visage*%20(Hydrafacial%2C%20anti-%C3%A2ge...)', '_blank')" style="cursor:pointer;">
+        <div class="service-num">01</div>
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="22" r="14" stroke="#C9A96E" stroke-width="1.2"/>
+          <path d="M26 8 C26 8 20 14 20 22 S26 36 26 36 S32 30 32 22 S26 8 26 8Z" stroke="#C9A96E" stroke-width="1" fill="none"/>
+          <line x1="12" y1="22" x2="40" y2="22" stroke="#C9A96E" stroke-width="1"/>
+          <path d="M18 42 Q26 46 34 42" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h3 class="service-name">Soins du Visage</h3>
+        <p class="service-desc">Hydrafacial Profond Éclat, soins anti-âge, nettoyage en profondeur. Révélez la luminosité naturelle de votre peau.</p>
+        <a href="https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Soin%20du%20Visage*%20(Hydrafacial%2C%20anti-%C3%A2ge...)" class="service-link" target="_blank">Réserver</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2" onclick="window.open('https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20l%27*Onglerie*%20(Nail%20art%2C%20semi-permanent%2C%20gel...)', '_blank')" style="cursor:pointer;">
+        <div class="service-num">02</div>
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 44 L20 20 L24 28 L28 16 L32 32 L36 44" stroke="#C9A96E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M14 44 L38 44" stroke="#C9A96E" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="26" cy="12" rx="4" ry="6" stroke="#C9A96E" stroke-width="1"/>
+        </svg>
+        <h3 class="service-name">Onglerie</h3>
+        <p class="service-desc">Nail art sur-mesure, semi-permanent, gel, manucure et pédicure. Des créations uniques signées par nos artistes.</p>
+        <a href="https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20l%27*Onglerie*%20(Nail%20art%2C%20semi-permanent%2C%20gel...)" class="service-link" target="_blank">Réserver</a>
+      </div>
+      <div class="service-card reveal reveal-delay-3" onclick="window.open('https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20une%20*%C3%89pilation*%20(cire%2C%20laser...)', '_blank')" style="cursor:pointer;">
+        <div class="service-num">03</div>
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 8 C18 8 12 16 14 26 C15 32 20 38 26 44 C32 38 37 32 38 26 C40 16 34 8 26 8Z" stroke="#C9A96E" stroke-width="1.2" fill="none"/>
+          <path d="M26 16 C22 16 20 20 21 24 C22 28 26 32 26 32 C26 32 30 28 31 24 C32 20 30 16 26 16Z" stroke="#C9A96E" stroke-width="1" fill="rgba(201,169,110,0.08)"/>
+        </svg>
+        <h3 class="service-name">Épilation</h3>
+        <p class="service-desc">Épilation à la cire, laser et techniques précises pour une peau parfaitement lisse et douce durablement.</p>
+        <a href="https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20une%20*%C3%89pilation*%20(cire%2C%20laser...)" class="service-link" target="_blank">Réserver</a>
+      </div>
+      <div class="service-card reveal reveal-delay-1" onclick="window.open('https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Maquillage*%20(mariage%2C%20%C3%A9v%C3%A9nement%2C%20shooting...)', '_blank')" style="cursor:pointer;">
+        <div class="service-num">04</div>
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="24" rx="10" ry="14" stroke="#C9A96E" stroke-width="1.2" fill="none"/>
+          <path d="M20 38 Q14 42 12 48" stroke="#C9A96E" stroke-width="1" stroke-linecap="round"/>
+          <path d="M32 38 Q38 42 40 48" stroke="#C9A96E" stroke-width="1" stroke-linecap="round"/>
+          <path d="M22 24 Q26 20 30 24" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <line x1="26" y1="14" x2="26" y2="18" stroke="#C9A96E" stroke-width="1"/>
+        </svg>
+        <h3 class="service-name">Maquillage</h3>
+        <p class="service-desc">Maquillage professionnel pour événements, mariages, shootings. Sublimez votre regard et votre teint.</p>
+        <a href="https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Maquillage*%20(mariage%2C%20%C3%A9v%C3%A9nement%2C%20shooting...)" class="service-link" target="_blank">Réserver</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2" onclick="window.open('https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Soin%20du%20Corps*%20(Cryolipolyse%2C%20lipocavitation%2C%20radiofr%C3%A9quence...)', '_blank')" style="cursor:pointer;">
+        <div class="service-num">05</div>
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="8" width="24" height="36" rx="12" stroke="#C9A96E" stroke-width="1.2" fill="none"/>
+          <path d="M20 20 Q26 24 32 20" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <path d="M20 28 Q26 32 32 28" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h3 class="service-name">Soins du Corps</h3>
+        <p class="service-desc">Cryolipolyse, lipocavitation, radiofréquence. Remodelage corporel avancé pour sculpturer votre silhouette.</p>
+        <a href="https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Soin%20du%20Corps*%20(Cryolipolyse%2C%20lipocavitation%2C%20radiofr%C3%A9quence...)" class="service-link" target="_blank">Réserver</a>
+      </div>
+      <div class="service-card reveal reveal-delay-3" onclick="window.open('https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Massage%20%26%20Relaxation*%20(th%C3%A9rapeutique%2C%20drainant...)', '_blank')" style="cursor:pointer;">
+        <div class="service-num">06</div>
+        <svg class="service-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="14" stroke="#C9A96E" stroke-width="1.2" fill="none"/>
+          <path d="M22 22 L22 30 L30 26 Z" stroke="#C9A96E" stroke-width="1" fill="rgba(201,169,110,0.15)"/>
+          <circle cx="26" cy="10" r="2" fill="#C9A96E"/>
+          <circle cx="26" cy="42" r="2" fill="#C9A96E"/>
+          <circle cx="10" cy="26" r="2" fill="#C9A96E"/>
+          <circle cx="42" cy="26" r="2" fill="#C9A96E"/>
+        </svg>
+        <h3 class="service-name">Massages & Relaxation</h3>
+        <p class="service-desc">Massages thérapeutiques, drainants et relaxants pour un moment de pure détente et de bien-être total.</p>
+        <a href="https://wa.me/212697499510?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20un%20*Massage%20%26%20Relaxation*%20(th%C3%A9rapeutique%2C%20drainant...)" class="service-link" target="_blank">Réserver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">Notre univers</span>
+      <h2 class="section-title">La beauté en <em>images</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="assets/thehv (22).jpg" alt="Onglerie art floral">
+        <div class="gallery-overlay"><span class="gallery-label">Nail Art Floral</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="assets/thehv (2).jpg" alt="Pédicure française">
+        <div class="gallery-overlay"><span class="gallery-label">French Pédicure</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="assets/thehv.jpg" alt="Pédicure élégante">
+        <div class="gallery-overlay"><span class="gallery-label">Pédicure Élégante</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3">
+        <img src="assets/thehv (19).jpg" alt="Nail art rose">
+        <div class="gallery-overlay"><span class="gallery-label">Nail Art Rose</span></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-4">
+        <img src="assets/thehv (15).jpg" alt="Nail art détail">
+        <div class="gallery-overlay"><span class="gallery-label">Détail Artistique</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section id="results">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">Transformations réelles</span>
+      <h2 class="section-title">Avant / <em>Après</em></h2>
+      <div class="section-line"></div>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.82rem;font-weight:200;margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8;">Des résultats visibles, des peaux transformées. Chaque traitement est personnalisé pour révéler votre meilleur éclat.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card reveal reveal-delay-1">
+        <img src="assets/thehv (3).jpg" alt="Hydrafacial avant après">
+        <div class="ba-caption">
+          <p class="ba-treatment">Hydrafacial Profond Éclat</p>
+        </div>
+      </div>
+      <div class="ba-card reveal reveal-delay-2">
+        <img src="assets/thehv (6).jpg" alt="Soin visage avant après">
+        <div class="ba-caption">
+          <p class="ba-treatment">Soin Éclat Visage</p>
+        </div>
+      </div>
+      <div class="ba-card reveal reveal-delay-3">
+        <img src="assets/thehv (5).jpg" alt="Traitement peau avant après">
+        <div class="ba-caption">
+          <p class="ba-treatment">Traitement Pores</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <span class="section-tag">Ce qu'elles disent</span>
+    <h2 class="section-title">Avis de nos <em>clientes</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="reviews-rating reveal">
+    <div class="rating-score">4.8</div>
+    <div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-info">
+        <p>Note Google</p>
+        <p>Basé sur 95 avis vérifiés</p>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-track-wrapper">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Original set -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Un institut absolument magnifique. L'équipe est professionnelle, chaleureuse et les résultats sont bluffants. Mon visage n'a jamais été aussi lumineux ! »</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-name">Sofia B.</div>
+            <div class="review-date">Il y a 2 semaines · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Le Hydrafacial a complètement transformé ma peau. Les pores sont nettoyés en profondeur, le teint est unifié. Je recommande vivement à toutes ! »</p>
+        <div class="review-author">
+          <div class="review-avatar">L</div>
+          <div>
+            <div class="review-name">Leila M.</div>
+            <div class="review-date">Il y a 1 mois · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« L'onglerie est un art ici ! Chaque nail art est une œuvre unique. Valentina est une vraie artiste, je ne vais nulle part ailleurs. »</p>
+        <div class="review-author">
+          <div class="review-avatar">N</div>
+          <div>
+            <div class="review-name">Nadia K.</div>
+            <div class="review-date">Il y a 3 semaines · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Cadre luxueux, accueil impeccable, soins de qualité exceptionnelle. C'est vraiment l'adresse beauté de référence à Tanger. »</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Rima F.</div>
+            <div class="review-date">Il y a 1 semaine · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« La cryolipolyse a sculpté ma silhouette comme jamais un régime ne l'avait fait. Résultats visibles dès la première séance. Incroyable ! »</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Amina T.</div>
+            <div class="review-date">Il y a 5 semaines · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Des mains de fée ! Le soin corps est divin, l'atmosphère est apaisante. Je repars à chaque fois complètement régénérée et radieuse. »</p>
+        <div class="review-author">
+          <div class="review-avatar">H</div>
+          <div>
+            <div class="review-name">Hana Z.</div>
+            <div class="review-date">Il y a 2 mois · Google</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Un institut absolument magnifique. L'équipe est professionnelle, chaleureuse et les résultats sont bluffants. Mon visage n'a jamais été aussi lumineux ! »</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-name">Sofia B.</div>
+            <div class="review-date">Il y a 2 semaines · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Le Hydrafacial a complètement transformé ma peau. Les pores sont nettoyés en profondeur, le teint est unifié. Je recommande vivement à toutes ! »</p>
+        <div class="review-author">
+          <div class="review-avatar">L</div>
+          <div>
+            <div class="review-name">Leila M.</div>
+            <div class="review-date">Il y a 1 mois · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« L'onglerie est un art ici ! Chaque nail art est une œuvre unique. Valentina est une vraie artiste, je ne vais nulle part ailleurs. »</p>
+        <div class="review-author">
+          <div class="review-avatar">N</div>
+          <div>
+            <div class="review-name">Nadia K.</div>
+            <div class="review-date">Il y a 3 semaines · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Cadre luxueux, accueil impeccable, soins de qualité exceptionnelle. C'est vraiment l'adresse beauté de référence à Tanger. »</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Rima F.</div>
+            <div class="review-date">Il y a 1 semaine · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« La cryolipolyse a sculpté ma silhouette comme jamais un régime ne l'avait fait. Résultats visibles dès la première séance. Incroyable ! »</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Amina T.</div>
+            <div class="review-date">Il y a 5 semaines · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">« Des mains de fée ! Le soin corps est divin, l'atmosphère est apaisante. Je repars à chaque fois complètement régénérée et radieuse. »</p>
+        <div class="review-author">
+          <div class="review-avatar">H</div>
+          <div>
+            <div class="review-name">Hana Z.</div>
+            <div class="review-date">Il y a 2 mois · Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-images reveal">
+      <img src="assets/thehv (17).jpg" class="about-img-main" alt="The House of Valentina">
+      <img src="assets/thehv (16).jpg" class="about-img-accent" alt="Soin beauté">
+      <div class="about-badge">
+        <div class="about-badge-num">4.8★</div>
+        <div class="about-badge-text">Google</div>
+      </div>
+    </div>
+    <div class="about-content reveal reveal-delay-2">
+      <div class="section-header">
+        <span class="section-tag">Notre histoire</span>
+        <h2 class="section-title">L'art de la<br><em>beauté consciente</em></h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="about-text">
+        <strong>The House of Valentina</strong> est né d'une passion profonde pour la beauté authentique et le soin de soi. Situé au cœur de Tanger, notre institut allie techniques avancées et touche personnelle pour vous offrir une expérience beauté hors du commun.
+      </p>
+      <p class="about-text">
+        Chaque cliente est unique. C'est pourquoi nous personnalisons chaque soin, chaque traitement, chaque détail pour révéler <strong>votre beauté naturelle</strong> et renforcer votre confiance.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div class="about-feature-text">
+            <strong>Expertise & Technologie</strong>
+            Équipements de dernière génération pour des résultats visibles et durables.
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div class="about-feature-text">
+            <strong>Approche sur mesure</strong>
+            Chaque soin est adapté à votre type de peau, vos besoins et vos envies.
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div class="about-feature-text">
+            <strong>Cadre luxueux & Intime</strong>
+            Un espace pensé pour votre confort, votre détente et votre bien-être total.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES -->
+<section id="horaires">
+  <div class="horaires-inner">
+
+    <div class="horaires-left reveal">
+      <span class="section-tag">Quand nous rendre visite</span>
+      <h2 class="section-title" style="text-align:left;color:var(--white);">
+        Horaires<br><em>d'ouverture</em>
+      </h2>
+      <div class="section-line" style="margin:20px 0 28px;"></div>
+      <p class="horaires-desc">
+        Nous vous accueillons <strong>tous les jours</strong> de 11h00 à 20h00, sans exception — pour que votre moment beauté s'adapte toujours à votre agenda.
+      </p>
+      <div class="horaires-notice">
+        <span class="notice-icon">⚠</span>
+        <p>Durant les périodes de fêtes (Aïd, Ramadan), les horaires peuvent être modifiés. Contactez-nous pour confirmer.</p>
+      </div>
+      <a href="https://wa.me/212697499510?text=Bonjour%2C%20pouvez-vous%20confirmer%20vos%20horaires%20d%27ouverture%20%3F" class="btn-whatsapp" target="_blank" style="display:inline-flex;margin-top:36px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Confirmer les horaires
+      </a>
+    </div>
+
+    <div class="horaires-right reveal reveal-delay-2">
+      <!-- Clock widget -->
+      <div class="clock-widget">
+        <div class="clock-face" id="clockFace">
+          <div class="clock-hand hour-hand" id="hourHand"></div>
+          <div class="clock-hand min-hand" id="minHand"></div>
+          <div class="clock-center"></div>
+        </div>
+        <div class="clock-status">
+          <div class="clock-open" id="clockOpen">Ouvert maintenant</div>
+          <div class="clock-closes" id="clockCloses">Ferme à 20h00</div>
+        </div>
+      </div>
+
+      <!-- Schedule table -->
+      <div class="schedule-table">
+        <div class="schedule-row" data-day="1">
+          <span class="day-name">Lundi</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+        <div class="schedule-row" data-day="2">
+          <span class="day-name">Mardi</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+        <div class="schedule-row" data-day="3">
+          <span class="day-name">Mercredi</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+        <div class="schedule-row" data-day="4">
+          <span class="day-name">Jeudi</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+        <div class="schedule-row" data-day="5">
+          <span class="day-name">Vendredi</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+        <div class="schedule-row" data-day="6">
+          <span class="day-name">Samedi</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+        <div class="schedule-row" data-day="0">
+          <span class="day-name">Dimanche</span>
+          <span class="day-hours">11:00 – 20:00</span>
+          <span class="day-dot open"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <p class="booking-pretitle">Votre moment vous attend</p>
+    <h2 class="booking-title">Réservez votre<br><em>moment beauté</em></h2>
+    <p class="booking-subtitle">Offrez-vous une expérience unique. Notre équipe vous accueille tous les jours pour un soin personnalisé qui révèle votre meilleur éclat.</p>
+    <div class="booking-actions">
+      <a href="https://wa.me/212697499510?text=Bonjour,%20je%20souhaite%20prendre%20rendez-vous%20à%20The%20House%20of%20Valentina." class="btn-whatsapp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+      <a href="tel:0697499510" class="btn-call">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.02 2.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Appeler
+      </a>
+    </div>
+    <p class="booking-hours">Ouvert <strong>tous les jours</strong> de <strong>11h00 à 20h00</strong></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-header">
+        <span class="section-tag">Nous trouver</span>
+        <h2 class="section-title">Rendez-nous<br><em>visite</em></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Adresse</div>
+            <div class="contact-item-value">Résidence Ibn Sina, Avenue Moussa Ibn Noussair<br>Tanger 90100, Maroc</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Téléphone</div>
+            <div class="contact-item-value"><a href="tel:0697499510">06 97 49 95 10</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Horaires</div>
+            <div class="contact-item-value">Lun – Dim : 11h00 – 20h00<br>Ouvert tous les jours</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⭐</div>
+          <div>
+            <div class="contact-item-label">Évaluation</div>
+            <div class="contact-item-value">4.8 / 5 · 95 avis Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-social">
+        <a href="https://www.instagram.com/thehouse_of_valentina/" class="social-link" target="_blank" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://web.facebook.com/people/Valentina-Thv/pfbid024R5jHvFVAC4dJR7zQ3oTkZUmTY5evuF4YKAufGXX5WEQYHdNcdvpUH89Cs6MC6inl/?ref=NONE_ig_profile_ac" class="social-link" target="_blank" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://wa.me/212697499510" class="social-link" target="_blank" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="map-container reveal reveal-delay-2">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3245.8!2d-5.8!3d35.77!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQ2JzEyLjAiTiA1wrA0OCcwMC4wIlc!5e0!3m2!1sfr!2sma!4v1600000000000!5m2!1sfr!2sma"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="The House of Valentina - Tanger">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">The House of <span>Valentina</span></a>
+      <p class="footer-tagline">Votre sanctuaire de beauté premium à Tanger. Révélez votre éclat naturel avec nos soins experts et personnalisés.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Services</div>
+      <ul class="footer-list">
+        <li>Soins du visage</li>
+        <li>Onglerie & Nail Art</li>
+        <li>Épilation</li>
+        <li>Maquillage</li>
+        <li>Soins du corps</li>
+        <li>Cryolipolyse</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-list">
+        <li>Résidence Ibn Sina<br>Av. Moussa Ibn Noussair<br>Tanger 90100</li>
+        <li><a href="tel:0697499510">06 97 49 95 10</a></li>
+        <li>Lun – Dim : 11h – 20h</li>
+        <li>⭐ 4.8/5 · 95 avis</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 The House of Valentina Beauty Center. Tous droits réservés. · Tanger, Maroc</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/thehouse_of_valentina/" target="_blank" title="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://web.facebook.com/people/Valentina-Thv/pfbid024R5jHvFVAC4dJR7zQ3oTkZUmTY5evuF4YKAufGXX5WEQYHdNcdvpUH89Cs6MC6inl/?ref=NONE_ig_profile_ac" target="_blank" title="Facebook">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/212697499510?text=Bonjour,%20je%20souhaite%20prendre%20rendez-vous." class="wa-float" target="_blank">
+  <div class="wa-tooltip">Prendre rendez-vous</div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-card, .gallery-item, .ba-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+      ring.style.opacity = '0.6';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.opacity = '1';
+    });
+  });
+
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile nav
+  function toggleNav() {
+    const links = document.getElementById('navLinks');
+    const toggle = document.getElementById('navToggle');
+    links.classList.toggle('open');
+    toggle.classList.toggle('active');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('navToggle').classList.remove('active');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Clock animation
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours();
+  const m = now.getMinutes();
+  const s = now.getSeconds();
+
+  const hourDeg  = (h % 12) * 30 + m * 0.5;
+  const minDeg   = m * 6 + s * 0.1;
+
+  const hHand = document.getElementById('hourHand');
+  const mHand = document.getElementById('minHand');
+  if (hHand) hHand.style.transform = `rotate(${hourDeg}deg)`;
+  if (mHand) mHand.style.transform = `rotate(${minDeg}deg)`;
+
+  // Open/closed status  (11h–20h tous les jours)
+  const openEl  = document.getElementById('clockOpen');
+  const closeEl = document.getElementById('clockCloses');
+  const isOpen  = h >= 11 && h < 20;
+  if (openEl) {
+    openEl.textContent = isOpen ? 'Ouvert maintenant' : 'Fermé actuellement';
+    openEl.classList.toggle('closed', !isOpen);
+  }
+  if (closeEl) {
+    closeEl.textContent = isOpen ? 'Ferme à 20h00' : 'Ouvre à 11h00';
+  }
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Highlight today's row
+const todayIndex = new Date().getDay(); // 0=Sun, 1=Mon...
+document.querySelectorAll('.schedule-row').forEach(row => {
+  if (parseInt(row.dataset.day) === todayIndex) {
+    row.classList.add('today');
+  }
+});
+</script>
+</body>
+</html>
